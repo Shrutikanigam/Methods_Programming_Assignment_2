@@ -94,3 +94,50 @@ df.to_csv("data_clean.csv", index=False)
 
 print("Cleaning complete. Clean dataset saved as data_clean.csv")
 print("Cleaning step completed")
+# ============================================================
+# COPILOT PROMPT:
+# Perform balance test, t-tests, and estimate ATE for productivity and quality
+# ============================================================
+
+from scipy.stats import ttest_ind
+import matplotlib.pyplot as plt
+
+# Split groups
+treat = df[df["treatment"] == 1]
+control = df[df["treatment"] == 0]
+
+# -------------------------------
+# Balance Test (means comparison)
+# -------------------------------
+print("\nBalance Test (Means):")
+print(df.groupby("treatment")[["years_experience", "baseline_tasks"]].mean())
+
+# -------------------------------
+# T-tests (Ignorability)
+# -------------------------------
+print("\nT-test: Years of Experience")
+print(ttest_ind(treat["years_experience"], control["years_experience"]))
+
+print("\nT-test: Baseline Tasks")
+print(ttest_ind(treat["baseline_tasks"], control["baseline_tasks"]))
+
+# -------------------------------
+# ATE Calculation
+# -------------------------------
+ate_productivity = treat["tasks_completed"].mean() - control["tasks_completed"].mean()
+ate_quality = treat["error_rate"].mean() - control["error_rate"].mean()
+
+print("\nATE Results:")
+print("ATE Productivity (Tasks):", ate_productivity)
+print("ATE Error Rate:", ate_quality)
+
+# -------------------------------
+# Visualization (for report)
+# -------------------------------
+plt.figure()
+df.boxplot(column="tasks_completed", by="treatment")
+plt.title("Productivity by Treatment")
+plt.suptitle("")
+plt.savefig("productivity.png")
+
+print("\nAnalysis complete. Plot saved as productivity.png")
