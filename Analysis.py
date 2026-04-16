@@ -93,3 +93,4 @@ df = df.dropna(subset=["treatment", "tasks_completed", "error_rate"])
 df.to_csv("data_clean.csv", index=False)
 
 print("Cleaning complete. Clean dataset saved as data_clean.csv")
+print("Cleaning step completed")
